@@ -1,0 +1,71 @@
+{
+  "port": 7890,
+  "socks-port": 7891,
+  "redir-port": 7892,
+  "mixed-port": 7893,
+  "tproxy-port": 7895,
+  "ipv6": false,
+  "mode": "rule",
+  "log-level": "info",
+  "allow-lan": true,
+  "bind-address": "*",
+  "external-controller": "0.0.0.0:9090",
+  "secret": "",
+  "unified-delay": true,
+  "profile": {
+    "store-selected": true
+  },
+  "dns": {
+    "enable": true,
+    "ipv6": false,
+    "enhanced-mode": "redir-host",
+    "listen": "0.0.0.0:7874",
+    "default-nameserver": [
+      "8.8.8.8",
+      "1.1.1.1",
+      "112.215.203.254"
+    ],
+    "nameserver": [
+      "8.8.8.8",
+      "1.0.0.1"
+    ],
+    "fallback": [
+      "1.1.1.1",
+      "8.8.4.4"
+    ]
+  },
+  "proxies": [
+    {
+      "name": "azzambaru",
+      "server": "quiz.vidio.com",
+      "port": 443,
+      "type": "vmess",
+      "uuid": "d5909ba7-8324-41d3-aeed-c61df4215d52",
+      "alterId": 0,
+      "cipher": "auto",
+      "tls": true,
+      "skip-cert-verify": true,
+      "servername": "darkness.vip-premium.cloud",
+      "network": "ws",
+      "ws-opts": {
+        "path": "/vmess",
+        "headers": {
+          "Host": "darkness.vip-premium.cloud"
+        }
+      },
+      "udp": true
+    }
+  ],
+  "proxy-groups": [
+    {
+      "name": "VPS-BARU",
+      "type": "select",
+      "proxies": [
+        "azzambaru"
+      ]
+    }
+  ],
+  "rules": [
+    "MATCH,VPS-BARU"
+  ]
+}
